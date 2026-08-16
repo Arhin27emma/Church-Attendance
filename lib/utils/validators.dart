@@ -4,8 +4,16 @@ class Validators {
       return 'Please enter your full name';
     }
 
-    if (value.trim().length < 2) {
+    final name = value.trim();
+
+    if (name.length < 2) {
       return 'Name must contain at least 2 characters';
+    }
+
+    final nameRegex = RegExp(r'^[a-zA-Z\s]+$');
+
+    if (!nameRegex.hasMatch(name)) {
+      return 'Name must contain letters only';
     }
 
     return null;

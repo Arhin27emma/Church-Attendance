@@ -112,6 +112,12 @@ class _RegistrationPageState extends State<RegistrationPage> {
                           hintText: 'Enter your full name',
                           icon: Icons.person_outline,
                           validator: Validators.validateName,
+                          textCapitalization: TextCapitalization.words,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.allow(
+                              RegExp(r'[a-zA-Z\s]'),
+                            ),
+                          ],
                         ),
 
                         const SizedBox(height: 22),
